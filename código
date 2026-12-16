@@ -1,0 +1,108 @@
+# ==============================================================================
+# SCRIPT: gestao_estoque.py
+# OBJETIVO: Sistema de Gestão de Estoque com Menu Interativo
+# EMPRESA: DataCode Solutions
+# ==============================================================================
+
+# Modelagem do estoque inicial
+estoque = {
+    "Notebook": {"quantidade": 10, "preco": 3500},
+    "Mouse": {"quantidade": 50, "preco": 85.90},
+    "Teclado": {"quantidade": 30, "preco": 150.00},
+}
+
+# Loop Principal do Sistema
+while True:
+    print("\n" + "=" * 35)
+    print("   GESTÃO DE ESTOQUE ---- DATA CODE")
+    print("=" * 35)
+    print("1 - VISUALIZAR ESTOQUE")
+    print("2 - REGISTRAR ENTRADA DE PRODUTO")
+    print("3 - REGISTRAR SAÍDA DE PRODUTO")
+    print("4 - Sair do sistema")
+    print("=" * 35)
+
+    try:
+        opcao = input("Escolha uma operação (1-4): ").strip()
+    except EOFError:
+        opcao = "1"
+
+# Opção 4: Sair
+    if opcao == "4":
+        print("\nEncerrando o sistema DataCode... Até breve!")
+        break
+
+# Opção 1: Visualizar Estoque
+    elif opcao == "1":
+        print("\n--- RELATÓRIO DE ESTOQUE ATUAL ---")
+        valor_total_estoque = 0
+        qtd_total_itens = 0
+
+        for produto, info in estoque.items():
+            subtotal = info["quantidade"] * info["preco"]
+            valor_total_estoque += subtotal
+            qtd_total_itens += info["quantidade"]
+            print(
+                f"Produto: {produto:12} | Qtd: {info['quantidade']:3} un | Preço: R${info['preco']:8.2f} | Subtotal: R${subtotal:10.2f}"
+            )
+
+        print("-" * 65)
+        print(
+            f"TOTAL PATRIMONIAL ({qtd_total_itens} itens): R$ {valor_total_estoque:,.2f}"
+        )
+        print("-" * 65)
+
+        try:
+            input("\nPressione ENTER para continuar...")
+        except EOFError:
+            break
+
+# Opção 2: Entrada de Produto
+    elif opcao == "2":
+        nome_produto = input("Digite o nome do produto: ").strip()
+        if nome_produto in estoque:
+            try:
+                qtd = int(
+                    input(
+                        f"Digite a quantidade a ser adicionada para '{nome_produto}': "
+                    )
+                )
+                if qtd > 0:
+                    estoque[nome_produto]["quantidade"] += qtd
+                    print(
+                        f"\n[Sucesso] {qtd} unidade(s) adicionada(s) ao estoque de '{nome_produto}'."
+                    )
+                else:
+                    print("\n[Erro] A quantidade deve ser maior que zero.")
+            except ValueError:
+                print("\n[Erro] Entrada inválida. Digite um número inteiro.")
+        else:
+            print("\n[Erro] Produto não encontrado no estoque.")
+
+# Opção 3: Saída de Produto
+    elif opcao == "3":
+        nome_produto = input("Digite o nome do produto: ").strip()
+        if nome_produto in estoque:
+            try:
+                qtd = int(
+                    input(
+                        f"Digite a quantidade a ser retirada de '{nome_produto}': "
+                    )
+                )
+                if qtd <= 0:
+                    print("\n[Erro] A quantidade deve ser maior que zero.")
+                elif qtd <= estoque[nome_produto]["quantidade"]:
+                    estoque[nome_produto]["quantidade"] -= qtd
+                    print(
+                        f"\n[Sucesso] {qtd} unidade(s) retirada(s) do estoque de '{nome_produto}'."
+                    )
+                else:
+                    print("\n[Erro] Estoque insuficiente para essa saída.")
+            except ValueError:
+                print("\n[Erro] Entrada inválida. Digite um número inteiro.")
+        else:
+            print("\n[Erro] Produto não encontrado no estoque.")
+
+# Trata opções fora de 1 a 4
+    else:
+        print("\n[Erro] Opção inválida! Escolha um número de 1 a 4.")

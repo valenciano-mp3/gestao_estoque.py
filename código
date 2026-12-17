@@ -4,6 +4,9 @@
 # EMPRESA: DataCode Solutions
 # ==============================================================================
 
+# Configurações de Interface
+LARGURA_LINHA = 35
+
 # Modelagem do estoque inicial
 estoque = {
     "Notebook": {"quantidade": 10, "preco": 3500},
@@ -13,14 +16,14 @@ estoque = {
 
 # Loop Principal do Sistema
 while True:
-    print("\n" + "=" * 35)
+    print("\n" + "=" * LARGURA_LINHA)
     print("   GESTÃO DE ESTOQUE ---- DATA CODE")
-    print("=" * 35)
+    print("=" * LARGURA_LINHA)
     print("1 - VISUALIZAR ESTOQUE")
     print("2 - REGISTRAR ENTRADA DE PRODUTO")
     print("3 - REGISTRAR SAÍDA DE PRODUTO")
     print("4 - Sair do sistema")
-    print("=" * 35)
+    print("=" * LARGURA_LINHA)
 
     try:
         opcao = input("Escolha uma operação (1-4): ").strip()
